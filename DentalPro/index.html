@@ -1,0 +1,108 @@
+<!doctype html><meta charset="utf-8"><title>Dental X-Ray Analysis</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#1b1e24;color:#eee;font:14px Segoe UI,sans-serif}
+header,footer{display:flex;gap:10px;align-items:center;padding:10px 16px;background:#262930;flex-wrap:wrap}
+header b{font-size:20px;margin-right:auto}header b i{color:#22b573;font-style:normal}
+button,.btn{background:none;color:#eee;border:2px solid #22b573;border-radius:20px;padding:6px 16px;cursor:pointer}
+button.on,#report{background:#22b573;color:#fff}button:disabled{opacity:.35}
+main{flex:1;display:flex;min-height:0}#view{flex:1;min-width:0;position:relative}canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+aside{width:340px;background:#40424a;overflow:auto;padding:14px}
+.row{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid #fff2;cursor:pointer}
+.row.sel{background:#fff1}.no{width:32px;height:32px;border:2px solid;border-radius:50%;display:grid;place-items:center;flex:none}
+.mid{flex:1}.bar{height:4px;margin-top:5px;background:#0005}.bar span{display:block;height:100%}
+input[type=range]{width:110px}input[type=checkbox]{width:18px;height:18px;accent-color:#22b573}
+body{background:#0d1526}header{background:linear-gradient(90deg,#0b2a4a,#1976d2);padding:12px 20px}
+header b{font-size:22px}header small{display:block;font-size:12px;font-weight:400;opacity:.8}.logo{font-size:34px}
+footer{background:#111c33}.open{background:#fff;color:#0b2a4a;border:0;font-weight:700;padding:10px 22px}
+button{border-color:#38bdf8}button.on,#report{background:linear-gradient(90deg,#0ea5e9,#6366f1);border-color:transparent;color:#fff}
+nav{width:84px;background:#111c33;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0;overflow:auto}
+nav button{width:68px;border:0;border-radius:14px;padding:8px 0;background:#1b2945;flex:none}nav button:hover{background:#27406e}
+nav button.on{background:linear-gradient(135deg,#0ea5e9,#6366f1)}nav small{display:block;font-size:11px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+nav label{text-align:center;font-size:16px}nav input[type=range]{width:68px;margin:0}
+#view{background:radial-gradient(circle,#1c2a4a,#0d1526)}aside{background:#111c33}
+.row{background:#1b2945;border:0;border-radius:14px;padding:12px;margin-bottom:10px}.row.sel{background:#2c4676}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.chips span{color:#000;font-weight:700;padding:4px 10px;border-radius:20px;font-size:12px}
+.empty{text-align:center;font-size:48px;margin-top:35%;opacity:.6}.empty p{font-size:14px}
+</style>
+<header><div class="logo">🦷</div><b>Dental X-Ray Analysis<small>Support tool only. A dentist must confirm every finding.</small></b>
+<button id="cmp" class="btn open"><svg viewBox="0 0 24 24" style="width:20px;height:20px;vertical-align:-5px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4M12 8v4l3 2"/></svg>Follow-up Review</button><label class="btn open"><svg viewBox="0 0 24 24" style="width:20px;height:20px;vertical-align:-5px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8.5 8c1.500-1 2 0 3.500 0s2-1 3.500 0 1 3 0 4.500L14.500 17l-1.200-3h-2.600l-1.200 3-1-4.500C7.500 11 7 9 8.500 8z"/></svg> Upload X-ray<input id="file" type="file" accept="image/*" multiple hidden></label></header>
+<main><nav><button id="lens" title="Magnifier"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg><small>Magnifier</small></button><button id="zin" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><small>Zoom in</small></button><button id="zout" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><small>Zoom out</small></button><button id="fit" title="Fit"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><small>Fit</small></button><button id="one" title="Actual"><svg viewBox="0 0 24 24"><path d="M7 7l2-1v12M16 7l2-1v12M13 10v0M13 15v0"/></svg><small>Actual</small></button><button id="all" title="Markers"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><small>Markers</small></button><button id="reset" title="Reset"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6M7 2v4h4"/></svg><small>Reset</small></button><label title="Brightness">☀<input id="bri" type="range" min="40" max="150" value="75"></label><label title="Contrast">◐<input id="con" type="range" min="50" max="220" value="100"></label></nav><div id="view"><canvas id="c"></canvas></div><aside id="list"><div class="empty">🦷<p>Findings yahan aayengi</p></div></aside></main>
+<footer><button id="prev">Prev</button><span id="page">0 of 0</span><button id="next">Next</button>
+<span id="status" style="flex:1">Open an X-ray to start.</span>
+<button id="report">PDF Report</button></footer>
+<div id="box"><button id="close">✖ Close</button> <b style="font-size:20px;margin:0 16px">Follow-up Review</b> X-rays: <select id="num"><option>2</option><option>3</option><option>4</option></select><div class="two"></div></div>
+<style>#box{display:none;position:fixed;inset:0;background:#0d1526;padding:16px;overflow:auto;z-index:5}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.two canvas{position:static;width:100%;height:auto;margin-top:10px;cursor:default}select{padding:6px;border-radius:8px}</style>
+<script>
+const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d');
+const INFO={'Caries':['Cavity','#ffe600'],'Broken Down Teeth':['Broken tooth','#ff4d4d'],'Missing Teeth':['Missing tooth','#e04bff'],
+'Wisdom Teeth':['Wisdom tooth','#ff9a1f'],'Root Canal':['Root canal','#3d9bff'],'Dental Crown':['Crown','#2fe07a']};
+let pages=[],i=0,z=1,ox=0,oy=0,sel=-1,show=true,lens=false,mouse=null,drag=null,showT=false;
+const done=t=>t.parts.every(p=>p.cls=='Root Canal'||p.cls=='Dental Crown');
+const cur=()=>pages[i];
+function fit(){const p=cur();if(!p)return;z=Math.min(c.width/p.img.width,c.height/p.img.height)*.96;
+ox=(c.width-p.img.width*z)/2;oy=(c.height-p.img.height*z)/2;draw()}
+function zoom(f,x=c.width/2,y=c.height/2){const n=Math.min(10,Math.max(.1,z*f));ox=x-(x-ox)*n/z;oy=y-(y-oy)*n/z;z=n;draw()}
+function scene(ctx,p,s,x,y){ctx.save();ctx.filter=`brightness(${$('bri').value}%) contrast(${$('con').value}%)`;
+ctx.drawImage(p.img,x,y,p.img.width*s,p.img.height*s);ctx.restore();if(!show)return;
+p.found.forEach((f,k)=>{if(done(f)&&!showT&&k!=sel)return;const[a,b,d,e]=f.box,col=INFO[f.cls][1],X=x+a*s,Y=y+b*s;ctx.strokeStyle=col;ctx.lineWidth=k==sel?4:2;
+ctx.lineWidth+=3;ctx.strokeStyle='#000';ctx.strokeRect(X,Y,(d-a)*s,(e-b)*s);ctx.lineWidth-=3;ctx.strokeStyle=col;ctx.setLineDash(f.ok?[7,4]:[2,6]);ctx.strokeRect(X,Y,(d-a)*s,(e-b)*s);ctx.setLineDash([]);
+ctx.beginPath();ctx.arc(X,Y,13,0,7);ctx.fillStyle='#222';ctx.fill();ctx.stroke();
+ctx.fillStyle='#fff';ctx.font='bold 13px Segoe UI';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(k+1,X,Y)})}
+function draw(){g.clearRect(0,0,c.width,c.height);const p=cur();if(!p)return;scene(g,p,z,ox,oy);
+if(lens&&mouse){const[mx,my]=mouse,r=110,s=z*2.5;g.save();g.beginPath();g.arc(mx,my,r,0,7);g.clip();g.fillStyle='#000';g.fill();
+scene(g,p,s,mx-(mx-ox)*2.5,my-(my-oy)*2.5);g.restore();g.beginPath();g.arc(mx,my,r,0,7);g.strokeStyle='#fff';g.lineWidth=3;g.stroke()}}
+function list(){const p=cur(),L=$('list');$('page').textContent=`${p?i+1:0} of ${pages.length}`;$('prev').disabled=i<1;$('next').disabled=i>=pages.length-1;
+if(!p)return;const count={};p.found.forEach(t=>t.parts.forEach(f=>count[f.cls]=(count[f.cls]||0)+1));L.innerHTML=p.found.length?'<h3>Teeth marked ('+p.found.length+')</h3><p style="opacity:.7">% = model confidence</p><div class="chips">'+Object.entries(count).map(([k,n])=>`<span style="background:${INFO[k][1]}">${INFO[k][0]} ${n}</span>`).join('')+'</div>':'Nothing detected. This does not mean the teeth are healthy.';
+const old=p.found.filter(done).length,need=p.found.length-old,head=(tag,text)=>{const h=document.createElement(tag);h.textContent=text;L.append(h);return h};
+if(p.found.length){L.innerHTML='';head('h3','⚠️ Needs attention ('+need+')');head('p','% = model confidence').style.opacity=.7}
+const treat=()=>{const h=head('button',(showT?'▾ Hide':'▸ Show')+' earlier treatment ('+old+')');h.style.cssText='width:100%;margin:8px 0';h.onclick=()=>{showT=!showT;sel=-1;list();draw()}};
+p.found.forEach((f,k)=>{if(k==need&&old)treat();if(done(f)&&!showT)return;const[name,col]=INFO[f.cls],pc=Math.round(f.score*100),r=document.createElement('div');r.className='row'+(k==sel?' sel':'');
+r.innerHTML=`<div class="no" style="border-color:${col}">${k+1}</div><div class="mid">${label(f)} <b style="float:right">${pc}%</b><div class="bar"><span style="width:${pc}%;background:${col}"></span></div></div><input type="checkbox" title="Accept" ${f.ok?'checked':''}>`;
+r.onclick=e=>{if(e.target.type=='checkbox'){f.ok=e.target.checked}else{sel=k;const[a,b,d,h]=f.box;z=Math.min(c.width/(d-a),c.height/(h-b))*.4;
+ox=c.width/2-(a+d)/2*z;oy=c.height/2-(b+h)/2*z}list();draw()};L.append(r)})}
+const ORDER=Object.keys(INFO);
+function group(found){const teeth=[],area=b=>(b[2]-b[0])*(b[3]-b[1]);
+for(const f of [...found].sort((a,b)=>ORDER.indexOf(a.cls)-ORDER.indexOf(b.cls)||b.score-a.score)){
+const t=teeth.find(t=>{const a=t.first,b=f.box,w=Math.min(a[2],b[2])-Math.max(a[0],b[0]),h=Math.min(a[3],b[3])-Math.max(a[1],b[1]);
+return w>0&&h>0&&w*h/Math.min(area(a),area(b))>0.6});
+if(t){if(!t.parts.some(p=>p.cls==f.cls))t.parts.push(f);const a=t.box,b=f.box;t.box=[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]}
+else teeth.push({cls:f.cls,score:f.score,box:f.box,first:f.box,parts:[f]})}
+return teeth.sort((a,b)=>done(a)-done(b)||a.box[0]-b.box[0])}
+const label=f=>f.parts.map(p=>INFO[p.cls][0]).join(' + ');
+function go(n){i=n;sel=-1;list();fit()}
+$('file').onchange=async e=>{const start=pages.length;for(const file of e.target.files){$('status').textContent='Analyzing '+file.name+' ...';
+try{const res=await fetch('/analyze',{method:'POST',body:file});if(!res.ok)throw Error(res.statusText);
+const found=(await res.json()).filter(f=>INFO[f.cls]),teeth=group(found);teeth.forEach(f=>f.ok=true);
+const img=new Image();img.src=URL.createObjectURL(file);await img.decode();pages.push({img,found:teeth,name:file.name})}
+catch(err){alert(file.name+': '+err.message)}}
+$('status').textContent='Untick wrong findings before making the report.';e.target.value='';go(Math.min(start,Math.max(0,pages.length-1)))};
+c.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,e.offsetX,e.offsetY)};
+c.onmousedown=e=>drag=[e.offsetX-ox,e.offsetY-oy];window.onmouseup=()=>drag=null;
+c.onmousemove=e=>{mouse=[e.offsetX,e.offsetY];if(drag){ox=e.offsetX-drag[0];oy=e.offsetY-drag[1]}draw()};
+c.onmouseleave=()=>{mouse=null;draw()};
+$('zin').onclick=()=>zoom(1.25);$('zout').onclick=()=>zoom(.8);$('one').onclick=()=>zoom(1/z);$('fit').onclick=fit;
+$('lens').onclick=e=>{lens=!lens;e.currentTarget.classList.toggle('on',lens);draw()};
+$('bri').oninput=$('con').oninput=draw;$('all').onclick=()=>{show=!show;draw()};
+$('reset').onclick=()=>{$('bri').value=75;$('con').value=100;show=true;sel=-1;list();fit()};
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);
+function render(p,marks){const k=document.createElement('canvas');k.width=p.img.width;k.height=p.img.height;
+const was=[show,sel,showT];show=marks;sel=-1;showT=true;scene(k.getContext('2d'),p,1,0,0);[show,sel,showT]=was;return k}
+function pane(n){const p=pages[$('s'+n).value],src=render(p,$('m'+n).checked),k=$('k'+n);k.width=src.width;k.height=src.height;k.getContext('2d').drawImage(src,0,0)}
+function panes(){const box=document.querySelector('.two');box.innerHTML='';
+for(let n=0;n<+$('num').value;n++){const d=document.createElement('div');
+d.innerHTML=`<h3>X-ray ${n+1}</h3><select id="s${n}"></select> <label><input type="checkbox" id="m${n}" checked> Markings</label><canvas id="k${n}"></canvas>`;
+box.append(d);const q=$('s'+n);pages.forEach((p,k)=>q.add(new Option(p.name,k)));q.value=Math.min(n,pages.length-1);
+q.onchange=$('m'+n).onchange=()=>pane(n);pane(n)}}
+$('cmp').onclick=()=>{if(!pages.length)return alert('Pehle X-ray upload karo');$('box').style.display='block';panes()};
+$('num').onchange=panes;
+$('close').onclick=()=>$('box').style.display='none';
+$('report').onclick=()=>{const p=cur();if(!p)return;
+const rows=p.found.map((f,n)=>f.ok?`<li value="${n+1}">Possible: ${label(f)} (confidence ${Math.round(f.score*100)}%)</li>`:'').join('');
+const fr=document.createElement('iframe');fr.style.cssText='position:fixed;width:0;height:0;border:0';
+fr.onload=()=>{fr.contentWindow.focus();fr.contentWindow.print();setTimeout(()=>fr.remove(),60000)};
+fr.srcdoc=`<meta charset="utf-8"><title>Dental X-Ray Report</title><body style="font-family:sans-serif"><h2>Dental X-Ray Report</h2><p>Date: ${new Date().toLocaleDateString()}. Dentist review required.</p><img style="max-width:100%" src="${render(p,true).toDataURL('image/png')}"><ol>${rows||'<p>No accepted findings.</p>'}</ol>`;
+document.body.append(fr)};
+new ResizeObserver(()=>{c.width=c.clientWidth;c.height=c.clientHeight;cur()?fit():draw()}).observe($('view'));list();
+</script>

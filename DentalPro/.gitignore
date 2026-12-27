@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+*.pdf
+report.html
+xrays/

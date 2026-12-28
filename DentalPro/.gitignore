@@ -1,5 +1,7 @@
 __pycache__/
 .venv/
+venv/
+align.pt
 *.pdf
 report.html
 xrays/

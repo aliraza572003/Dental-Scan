@@ -11,7 +11,7 @@ if not exist "venv\Scripts\python.exe" (
 
 echo Packages install ho rahe hain, thora time lagega...
 venv\Scripts\python.exe -m pip install --upgrade pip || goto :error
-venv\Scripts\python.exe -m pip install ultralytics pillow || goto :error
+venv\Scripts\python.exe -m pip install --upgrade ultralytics pillow dill || goto :error
 
 for %%F in (server.py best.pt index.html) do (
     if not exist "%%F" (

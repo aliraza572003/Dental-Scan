@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><title>Dental X-Ray Analysis</title>
+<!doctype html><meta charset="utf-8"><title>Dental X-Ray Analysis</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234fa3ff'/%3E%3Cstop offset='1' stop-color='%232fd4c9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M7.2 2.5C4.4 2.5 2.7 4.7 2.7 7.4c0 2.2.9 3.9 1.4 6.1.7 2.9.8 7.6 3 8.5 1.9.8 2.2-4.4 3.3-6 .6-.9 1.7-.9 2.3 0 1.1 1.6 1.4 6.8 3.3 6 2.2-.9 2.3-5.6 3-8.5.5-2.2 1.4-3.9 1.4-6.1 0-2.7-1.7-4.9-4.5-4.9-2.2 0-3.3 1.1-4.8 1.1S9.4 2.5 7.2 2.5z'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;background:#1b1e24;color:#eee;font:14px Segoe UI,sans-serif}
 header,footer{display:flex;gap:10px;align-items:center;padding:10px 16px;background:#262930;flex-wrap:wrap}
@@ -12,7 +12,7 @@ aside{width:340px;background:#40424a;overflow:auto;padding:14px}
 .mid{flex:1}.bar{height:4px;margin-top:5px;background:#0005}.bar span{display:block;height:100%}
 input[type=range]{width:110px}input[type=checkbox]{width:18px;height:18px;accent-color:#22b573}
 body{background:#0d1526}header{background:linear-gradient(90deg,#0b2a4a,#1976d2);padding:12px 20px}
-header b{font-size:22px}header small{display:block;font-size:12px;font-weight:400;opacity:.8}.logo{font-size:34px}
+header b{font-size:22px}header small{display:block;font-size:12px;font-weight:400;opacity:.8}.logo{font-size:34px;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#ffffff10;box-shadow:inset 0 0 0 1px #ffffff1a}
 footer{background:#111c33}.open{background:#fff;color:#0b2a4a;border:0;font-weight:700;padding:10px 22px}
 button{border-color:#38bdf8}button.on,#report{background:linear-gradient(90deg,#0ea5e9,#6366f1);border-color:transparent;color:#fff}
 nav{width:84px;background:#111c33;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0;overflow:auto}
@@ -34,19 +34,69 @@ nav label{text-align:center;font-size:16px}nav input[type=range]{width:68px;marg
 .ov{display:none;position:fixed;inset:0;background:#0d1526;padding:16px;overflow:auto;z-index:5}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
 .hcard{background:#1b2945;border-radius:14px;padding:10px}.hcard img{width:100%;height:120px;object-fit:cover;border-radius:8px;background:#000}
-.hcard b{display:block;margin:6px 0 2px;word-break:break-all}.hcard p{margin:0 0 8px;opacity:.75;font-size:12px}.hcard button{padding:4px 10px;margin:2px}
+.hcard b{display:block;margin:6px 0 2px;word-break:break-all}.hcard p{margin:0 0 8px;opacity:.75;font-size:12px}.hcard button{padding:4px 10px;margin:2px}.hcard button.del{border-color:#ff4d6a;color:#ffb3c0}.hcard button.del:hover{background:#ff4d6a;color:#fff}
 .why{font-size:12px;opacity:.7;margin-top:6px;line-height:1.35}
+/* ---- theme: dark navy / teal ---- */
+:root{--bg:#060b17;--panel:#0d1830;--card:#13213f;--card2:#1a2c52;--line:#ffffff14;--blue:#1466bf;--blue2:#4fa3ff;--teal:#2fd4c9;--txt:#e8eefb;--mut:#8fa3c4;--grad:linear-gradient(135deg,#1466bf,#2fd4c9)}
+body{background:var(--bg);color:var(--txt);font:14px Inter,"Segoe UI",system-ui,sans-serif}
+header{background:linear-gradient(90deg,#08142b,#0d1f45 60%,#0f2c5c);border-bottom:1px solid var(--line);box-shadow:0 2px 18px #0007}
+header b small{color:var(--mut);opacity:1}footer{background:var(--panel);border-top:1px solid var(--line)}
+nav,aside{background:var(--panel)}#tabs{border-right:1px solid var(--line)}aside{border-left:1px solid var(--line)}
+#view{background:radial-gradient(circle at 50% 40%,#10203f,var(--bg) 75%)}
+button,.btn{border-color:var(--blue2);transition:background .15s,transform .1s}button:hover:not(:disabled){background:#4fa3ff1f}button:active:not(:disabled){transform:scale(.97)}
+button.on,#report,.pri,#an,nav button.on,.tools button.on{background:var(--grad);border-color:transparent;color:#fff}
+nav button{background:var(--card)}nav button:hover{background:var(--card2)}#up{background:var(--grad);color:#fff;box-shadow:0 -10px 14px var(--panel)}
+.tools button{background:#ffffff12}.row{background:var(--card)}.row.sel{background:var(--card2);outline:1px solid var(--teal)}
+.ov{background:var(--bg)}.hcard{background:var(--card);border:1px solid var(--line);cursor:pointer;transition:border-color .15s}.hcard:hover{border-color:var(--teal)}
+.muted{color:var(--mut)}.search{width:min(420px,100%);padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit}
+/* tooth chart + missing teeth */
+.chart{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin:8px 0}.chart span{font-size:10px;text-align:center;padding:5px 0;border-radius:6px;background:#2fd4c933;color:#d8fffb}
+.chart span.mid{margin-left:6px}.chart span.miss{background:transparent;border:1px dashed #ff6b8a;color:#ff8fa6}.chart span.wis{border-color:#8fa3c4;color:#8fa3c4}
+.chart span.bad{background:#ff4d4d55;color:#fff}.chart span.trt{background:#4fa3ff55;color:#fff}.chart span.fix{background:#2fd47a66;color:#fff;font-weight:700}.chart span.no{background:#ffffff0a;color:#55657f}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--mut)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.mbox h4{margin:0 0 6px}.tag{display:inline-block;padding:2px 9px;margin:2px;border-radius:20px;background:#ff6b8a33;color:#ffc2cf;font-weight:600;font-size:12px}.tag.w{background:#8fa3c433;color:#c8d4ea}
+/* save dialog + patient tags */
+dialog{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(420px,92vw);box-shadow:0 20px 60px #000c}dialog::backdrop{background:#000a}#udlg button.del{border-color:#ff4d6a;color:#ffb3c0}#udlg button.del:hover{background:#ff4d6a;color:#fff}
+dialog label{display:block;margin:10px 0 0;font-size:13px;color:var(--mut)}dialog input,dialog select{display:block;width:100%;margin-top:5px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit}
+.cond{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;margin-left:4px}.cond.Normal{background:#2fd47a33;color:#7dffb4}.cond.Needs{background:#ffb02033;color:#ffd27a}.cond.Critical{background:#ff4d6a40;color:#ffb3c0}
+.unsaved{color:#ffb020}.pid{display:inline-block;padding:1px 8px;border-radius:6px;background:#4fa3ff26;color:#9fd0ff;font-family:Consolas,monospace;font-size:12px;font-weight:700}
+/* follow-up review */
+.fbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ftitle{font-size:20px}.fstep{color:var(--teal)}
+#fpick h2{margin:22px 0 4px}.ftools{margin:12px 0 8px}.fsplit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fpane{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.fhead{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}.fhead span{color:var(--mut)}
+.fcv{position:relative;height:56vh;background:radial-gradient(circle,#10203f,var(--bg))}.fcv canvas{cursor:grab}
+.drop{position:absolute;inset:14px;border:2px dashed var(--blue2);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:#060b17cc;text-align:center;padding:20px}.drop:hover{border-color:var(--teal)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}.sum div{background:var(--card);border-radius:14px;padding:12px 14px;border-left:4px solid}.sum b{font-size:26px;display:block}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.fcol{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.fcol h3{margin:4px 0 8px}
+.frow{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--card);margin-bottom:6px;cursor:pointer}.frow:hover{background:var(--card2)}.frow i{width:12px;height:12px;border-radius:50%;flex:none}.frow small{display:block;color:var(--mut)}
 </style>
-<header><div class="logo">🦷</div><b>Dental X-Ray Analysis<small>Support tool only. A dentist must confirm every finding.</small></b>
-<div class="tools"><button id="lens" title="Magnifier"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg><small>Magnifier</small></button><button id="zin" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><small>Zoom in</small></button><button id="zout" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><small>Zoom out</small></button><button id="fit" title="Fit"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><small>Fit</small></button><button id="one" title="Actual"><svg viewBox="0 0 24 24"><path d="M7 7l2-1v12M16 7l2-1v12M13 10v0M13 15v0"/></svg><small>Actual</small></button><button id="all" title="Markers"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><small>Markers</small></button><button id="reset" title="Reset"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6M7 2v4h4"/></svg><small>Reset</small></button><label title="Brightness">☀<input id="bri" type="range" min="40" max="150" value="75"></label><label title="Contrast">◐<input id="con" type="range" min="50" max="220" value="100"></label></div><button id="report">PDF Report</button></header>
+<header><div class="logo" title="Dental X-Ray Analysis"><svg viewBox="0 0 24 24" width="40" height="40"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fa3ff"/><stop offset="1" stop-color="#2fd4c9"/></linearGradient></defs><path fill="url(#tg)" stroke="#ffffff55" stroke-width=".6" d="M7.2 2.5C4.4 2.5 2.7 4.7 2.7 7.4c0 2.2.9 3.9 1.4 6.1.7 2.9.8 7.6 3 8.5 1.9.8 2.2-4.4 3.3-6 .6-.9 1.7-.9 2.3 0 1.1 1.6 1.4 6.8 3.3 6 2.2-.9 2.3-5.6 3-8.5.5-2.2 1.4-3.9 1.4-6.1 0-2.7-1.7-4.9-4.5-4.9-2.2 0-3.3 1.1-4.8 1.1S9.4 2.5 7.2 2.5z"/><path d="M8 6.2c.8-.5 1.8-.6 2.6-.2" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".8"/></svg></div><b>Dental X-Ray Analysis<small>Support tool only. A dentist must confirm every finding.</small></b>
+<div class="tools"><button id="lens" title="Magnifier"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg><small>Magnifier</small></button><button id="zin" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><small>Zoom in</small></button><button id="zout" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><small>Zoom out</small></button><button id="fit" title="Fit"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><small>Fit</small></button><button id="one" title="Actual"><svg viewBox="0 0 24 24"><path d="M7 7l2-1v12M16 7l2-1v12M13 10v0M13 15v0"/></svg><small>Actual</small></button><button id="all" title="Markers"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><small>Markers</small></button><button id="reset" title="Reset"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6M7 2v4h4"/></svg><small>Reset</small></button><label title="Brightness">☀<input id="bri" type="range" min="40" max="150" value="75"></label><label title="Contrast">◐<input id="con" type="range" min="50" max="220" value="100"></label></div><button id="save" class="pri" disabled>💾 Save</button><button id="report">PDF Report</button></header>
 <main><nav id="tabs"><div id="feat"></div><label class="btn open" id="up"><svg viewBox="0 0 24 24" style="width:20px;height:20px;vertical-align:-5px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8.5 8c1.500-1 2 0 3.500 0s2-1 3.500 0 1 3 0 4.500L14.500 17l-1.200-3h-2.600l-1.200 3-1-4.500C7.500 11 7 9 8.500 8z"/></svg> Upload X-ray<input id="file" type="file" accept="image/*" multiple hidden></label></nav><div id="view"><canvas id="c"></canvas><button id="an" hidden>Analyze</button></div><aside id="list"><div class="empty">🦷<p>Findings yahan aayengi</p></div></aside></main>
 <footer><button id="prev">Prev</button><span id="page">0 of 0</span><button id="next">Next</button>
 <span id="status" style="flex:1">Open an X-ray to start.</span>
 </footer>
-<div id="box"><button id="close">✖ Close</button> <b style="font-size:20px;margin:0 16px">Follow-up Review</b> X-rays: <select id="num"><option>2</option><option>3</option><option>4</option></select><div class="two"></div></div>
-<style>#box{display:none;position:fixed;inset:0;background:#0d1526;padding:16px;overflow:auto;z-index:5}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
-.two canvas{position:static;width:100%;height:auto;margin-top:10px;cursor:default}select{padding:6px;border-radius:8px}</style>
-<div id="hbox" class="ov"><button id="hclose">✖ Close</button> <b style="font-size:20px;margin:0 16px">History</b><span id="hinfo" style="opacity:.7"></span><div class="hgrid" id="hlist"></div></div>
+<div id="box" class="ov"><div class="fbar"><button id="close">✖ Close</button><b class="ftitle">Follow-up Review</b><span id="fstep" class="fstep"></span><span style="flex:1"></span>
+<button id="fchange" hidden>Change patient</button><button id="fopen" hidden>Open new X-ray in viewer</button><button id="fsave" class="pri" hidden>💾 Save follow-up</button><button id="fpdf" class="pri" hidden>Comparison PDF</button></div>
+<div id="fpick"><h2>Step 1 &middot; Which patient?</h2><p class="muted">Pick the patient's earlier X-ray from History. It opens on the left, and you upload the new X-ray on the right.</p>
+<input id="fq" class="search" placeholder="Search by name or date..."><div class="hgrid" id="flist"></div></div>
+<div id="fwork" hidden><div class="ftools tools"><button id="fzin" title="Zoom in both"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><small>Zoom in</small></button><button id="fzout" title="Zoom out both"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><small>Zoom out</small></button><button id="ffit" title="Fit both"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><small>Fit</small></button>
+<label><input type="checkbox" id="fmarks" checked> Markings</label><span class="muted">Zoom and drag move both X-rays together.</span></div>
+<div class="fsplit"><div class="fpane"><div class="fhead"><b>Before</b><span id="fbd"></span></div><div class="fcv"><canvas id="fa"></canvas></div></div>
+<div class="fpane"><div class="fhead"><b>After (follow-up)</b><span id="fad"></span></div><div class="fcv"><canvas id="fb"></canvas>
+<label class="drop" id="fdrop"><span style="font-size:40px">⬆</span><b>Step 2 &middot; Upload the follow-up X-ray</b><span class="muted">It is analyzed and compared with the X-ray on the left.</span><input type="file" id="ffile" accept="image/*" hidden></label></div></div></div>
+<div id="fres"></div></div></div>
+<dialog id="udlg"><h3 style="margin:0 0 6px">⚠️ This X-ray isn't saved.</h3><p class="muted" id="ufile" style="margin:0 0 6px;word-break:break-all"></p>
+<p style="margin:0 0 16px">Save it to History (the X-ray is also kept in the patient folder) before you continue, or discard it.</p>
+<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button type="button" id="ucancel">Cancel</button><button type="button" id="udiscard" class="del">🗑 Discard</button><button type="button" id="usave" class="pri">💾 Save</button></div></dialog>
+<dialog id="sdlg"><form id="sform" method="dialog"><h3 style="margin:0 0 4px">💾 Save to History</h3><p class="muted" id="sfile" style="margin:0 0 6px;word-break:break-all"></p><p id="spid" style="margin:0 0 6px"></p>
+<label>Patient name *<input id="sname" required maxlength="120" autocomplete="off"></label>
+<label>Contact number (11 digits)<input id="scontact" type="tel" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="03001234567"></label>
+<label>Condition *<select id="scond"><option>Normal</option><option>Needs attention</option><option>Critical</option></select></label>
+<label>Note (optional)<input id="snote" maxlength="120" autocomplete="off"></label>
+<p id="serr" style="color:#ff6b8a;margin:4px 0 0"></p><div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button type="button" id="scancel">Cancel</button><button type="submit" class="pri" id="sok">Save</button></div></form></dialog>
+<div id="hbox" class="ov"><button id="hclose">✖ Close</button> <b style="font-size:20px;margin:0 16px">History</b><span id="hinfo" style="opacity:.7"></span> <button id="hfolder" title="Open the Patients folder in Explorer">📂 Patients folder</button><div style="margin-top:12px"><input id="hq" class="search" placeholder="Search patient, contact, condition or date..."></div><div class="hgrid" id="hlist"></div></div>
 <script>
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d');
 const INFO_={'Caries':['Cavity','#ffe600'],'Broken Down Teeth':['Broken tooth','#ff4d4d'],'Missing Teeth':['Missing tooth','#e04bff'],
@@ -89,14 +139,16 @@ scene(g,p,z,ox,oy);
 if(lens&&mouse){const[mx,my]=mouse,r=110,s=z*2.5;g.save();g.beginPath();g.arc(mx,my,r,0,7);g.clip();g.fillStyle='#000';g.fill();
 scene(g,p,s,mx-(mx-ox)*2.5,my-(my-oy)*2.5);g.restore();g.beginPath();g.arc(mx,my,r,0,7);g.strokeStyle='#fff';g.lineWidth=3;g.stroke()}}
 function list(){const p=cur(),L=$('list');$('page').textContent=`${p?i+1:0} of ${pages.length}`;$('prev').disabled=i<1;$('next').disabled=i>=pages.length-1;
-if(!p)return;if(!p.done){L.innerHTML='<div class="empty">🦷<p>Press <b>Analyze</b> (bottom right of the X-ray) to find problems.</p></div>';return}if(frame=='teeth'){const ns=Object.keys(p.nums||{}).sort((x,y)=>x-y);L.innerHTML='<h3>Teeth found ('+ns.length+')</h3>'+(ns.length?'<p style="line-height:2">'+ns.join(' &middot; ')+'</p>':'<p>Numbering model (yolo26s-seg-teeth.pt) folder mein check karo.</p>');return}const count={};p.found.forEach(t=>t.parts.forEach(f=>count[f.cls]=(count[f.cls]||0)+1));L.innerHTML=p.found.length?'<h3>Teeth marked ('+p.found.length+')</h3><p style="opacity:.7">% = model confidence</p><div class="chips">'+Object.entries(count).map(([k,n])=>`<span style="background:${INFO[k][1]}" title="${EXPLAIN[INFO[k][0]]||''}">${INFO[k][0]} ${n}</span>`).join('')+'</div>':'Nothing detected. This does not mean the teeth are healthy.';
+if(!p)return;if(!p.done){L.innerHTML='<div class="empty">🦷<p>Press <b>Analyze</b> (bottom right of the X-ray) to find problems.</p></div>';return}if(frame=='teeth'){const ns=Object.keys(p.nums||{}).sort((x,y)=>x-y);L.innerHTML=ns.length?missingBox(p)+'<p class="muted" style="margin-top:12px">Detected: '+ns.join(' &middot; ')+'</p>':'<h3>Teeth found (0)</h3><p>Numbering model (yolo26s-seg-teeth.pt) folder mein check karo.</p>';return}const count={};p.found.forEach(t=>t.parts.forEach(f=>count[f.cls]=(count[f.cls]||0)+1));L.innerHTML=p.found.length?'<h3>Teeth marked ('+p.found.length+')</h3><p style="opacity:.7">% = model confidence</p><div class="chips">'+Object.entries(count).map(([k,n])=>`<span style="background:${INFO[k][1]}" title="${EXPLAIN[INFO[k][0]]||''}">${INFO[k][0]} ${n}</span>`).join('')+'</div>':'Nothing detected. This does not mean the teeth are healthy.';
 const inView=f=>frame=='all'||frame=='xray'||inFrame(f,frame),old=p.found.filter(f=>done(f)&&inView(f)).length,need=p.found.filter(f=>!done(f)&&inView(f)).length,head=(tag,text)=>{const h=document.createElement(tag);h.textContent=text;L.append(h);return h};
 if(p.found.length){L.innerHTML='';head('h3','⚠️ Needs attention ('+need+')');head('p','% = model confidence').style.opacity=.7}
 const treat=()=>{const h=head('button',(showT?'▾ Hide':'▸ Show')+' earlier treatment ('+old+')');h.style.cssText='width:100%;margin:8px 0';h.onclick=()=>{showT=!showT;sel=-1;list();draw()}};
 const first=p.found.findIndex(done);p.found.forEach((f,k)=>{const one=frame.startsWith('c:');if(k==first&&old&&!one)treat();if(!inView(f)||done(f)&&!showT&&!one)return;const[name,col]=INFO[f.cls],pc=Math.round(f.score*100),r=document.createElement('div');r.className='row'+(k==sel?' sel':'');r.title=why(f).join('\n');
 r.innerHTML=`<div class="no" style="border-color:${col}">${k+1}</div><div class="mid">${label(f)} <b style="float:right">${pct(f)}</b><div class="bar"><span style="width:${pc}%;background:${col}"></span></div>${why(f).map(t=>`<div class="why">${t}</div>`).join('')}</div><input type="checkbox" title="Accept" ${f.ok?'checked':''}>`;
 r.onclick=e=>{if(e.target.type=='checkbox'){f.ok=e.target.checked}else{sel=k;if(frame=='all'||frame=='xray')pick('c:'+f.cls);const[a,b,d,h]=f.box;z=Math.min(c.width/(d-a),c.height/(h-b))*.4;
-ox=c.width/2-(a+d)/2*z;oy=c.height/2-(b+h)/2*z}list();draw()};L.append(r)})}
+ox=c.width/2-(a+d)/2*z;oy=c.height/2-(b+h)/2*z}list();draw()};L.append(r)});
+// which teeth are missing: shown under the findings on the overview
+if((frame=='all'||frame=='xray')&&Object.keys(p.nums||{}).length)L.insertAdjacentHTML('beforeend',missingBox(p))}
 const ORDER=Object.keys(INFO),PAIR=['Wisdom Teeth','impacted tooth'];
 function group(found){const teeth=[],area=b=>(b[2]-b[0])*(b[3]-b[1]);
 for(const f of [...found].sort((a,b)=>ORDER.indexOf(a.cls)-ORDER.indexOf(b.cls)||b.score-a.score)){
@@ -130,7 +182,7 @@ const label=f=>{const n=f.parts.find(p=>p.tooth); return f.parts.map(p=>p.gap?'P
 function pick(key){frame=key;[...$('views').children].forEach(b=>b.classList.toggle('on',b.dataset.k==key))}
 function go(n,view){i=n;sel=-1;if(view)frame=view;buildTabs();list();fit()}
 function buildTabs(){const V=$('views'),p=cur(),fr=p&&p.done?{xray:'X-ray',all:'All Frames',...frames(p)}:{xray:'X-ray'};V.innerHTML='';if(!(frame in fr))frame=p&&p.done?'all':'xray';
-$('an').hidden=!p||p.done;$('cmp').hidden=pages.filter(q=>q.done).length<2;
+$('an').hidden=!p||p.done;saveBtn();
 for(const[key,name]of Object.entries(fr)){const b=document.createElement('button');b.textContent=name+(p&&p.done&&key!='all'&&key!='xray'?' ('+count(p,key)+')':'');b.dataset.k=key;
 if(TIPS[key])b.title=TIPS[key];if(key.startsWith('c:'))b.className='sub';b.onclick=()=>{pick(key);sel=-1;list();fit()};V.append(b)}pick(frame)}
 $('feat').innerHTML='<div id="views" style="display:flex;flex-direction:column;gap:12px"></div>';
@@ -141,12 +193,12 @@ buildTabs();
 c.addEventListener('click',e=>{if(frame!='all'||!cur())return;const keys=Object.keys(frames(cur())),[cols,rows]=grid(keys.length),k=Math.floor(e.offsetX/(c.width/cols))+Math.floor(e.offsetY/(c.height/rows))*cols;if(!keys[k])return;pick(keys[k]);list();fit()});
 // one analysis result (new or from History) -> a page
 async function fill(p,out){const teeth=group(out.found.filter(f=>INFO[f.cls]));teeth.forEach(f=>f.ok=true);
-const img=new Image();img.src=out.image;await img.decode();Object.assign(p,{img,found:teeth,nums:out.teeth,masks:out.masks,matlab:out.matlab,id:out.id,done:true})}
+const img=new Image();img.src=out.image;await img.decode();Object.assign(p,{img,found:teeth,nums:out.teeth,masks:out.masks,matlab:out.matlab,id:out.id,date:out.date,unsaved:!!out.unsaved,patient:out.patient||null,done:true})}
 async function addPage(out,name){const p={name,found:[]};await fill(p,out);pages.push(p)}
 // Upload only shows the X-ray; the models run when Analyze is pressed
 $('an').onclick=async()=>{const p=cur();if(!p||p.done)return;const b=$('an');b.disabled=true;b.textContent='Analyzing...';$('status').textContent='Analyzing '+p.name+' ...';
 try{const res=await fetch('/analyze',{method:'POST',body:p.file,headers:{'X-Filename':encodeURIComponent(p.name)}});if(!res.ok)throw Error(res.statusText);
-await fill(p,await res.json());$('status').textContent='Untick wrong findings before making the report.';go(i,'all')}
+await fill(p,await res.json());$('status').textContent='Not saved yet: press 💾 Save to keep it in History. Untick wrong findings before the report.';go(i,'all')}
 catch(err){alert(p.name+': '+err.message);$('status').textContent='Analysis failed.'}finally{b.disabled=false;b.textContent='Analyze'}};
 $('file').onchange=async e=>{const start=pages.length;for(const file of e.target.files){
 try{const img=new Image();img.src=URL.createObjectURL(file);await img.decode();pages.push({img,file,name:file.name,found:[],done:false})}
@@ -166,30 +218,147 @@ $('reset').onclick=()=>{$('bri').value=75;$('con').value=100;show=true;sel=-1;li
 $('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);
 function render(p,marks,view='main'){const k=document.createElement('canvas');k.width=p.img.width;k.height=p.img.height;
 const was=[show,sel,showT];show=marks;sel=-1;showT=true;scene(k.getContext('2d'),p,1,0,0,view);[show,sel,showT]=was;return k}
-function pane(n){const p=pages[$('s'+n).value],src=render(p,$('m'+n).checked),k=$('k'+n);k.width=src.width;k.height=src.height;k.getContext('2d').drawImage(src,0,0)}
-function panes(){const box=document.querySelector('.two');box.innerHTML='';
-for(let n=0;n<+$('num').value;n++){const d=document.createElement('div');
-d.innerHTML=`<h3>X-ray ${n+1}</h3><select id="s${n}"></select> <label><input type="checkbox" id="m${n}" checked> Markings</label><canvas id="k${n}"></canvas>`;
-box.append(d);const q=$('s'+n);pages.forEach((p,k)=>q.add(new Option(p.name+(p.done?'':' (not analyzed)'),k)));q.value=Math.min(n,pages.length-1);
-q.onchange=$('m'+n).onchange=()=>pane(n);pane(n)}}
-$('cmp').onclick=()=>{if(!pages.length)return alert('Pehle X-ray upload karo');$('box').style.display='block';panes()};
-$('num').onchange=panes;
+// ---------- Follow-up Review: pick patient's earlier X-ray from History (left), upload the new one (right), compare ----------
+const F={before:null,after:null,z:1,cx:.5,cy:.5,hi:null,drag:null,busy:false};
+const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+function fStep(){const b=F.before,a=F.after;$('fstep').textContent=!b?'Step 1 of 2: choose the patient':!a?'Step 2 of 2: upload the follow-up X-ray':'Comparison ready';
+$('fpick').hidden=!!b;$('fwork').hidden=!b;$('fchange').hidden=!b;$('fpdf').hidden=$('fopen').hidden=$('fsave').hidden=!a;$('fdrop').style.display=b&&!a&&!F.busy?'flex':'none';
+const who=o=>o.patient?(o.patient.id?o.patient.id+' · ':'')+o.patient.name+' · ':'';$('fbd').textContent=b?who(b.out)+b.out.name+' · '+b.out.date:'';$('fad').textContent=a?who(a.out)+a.out.name+' · '+a.out.date:F.busy?'Analyzing...':''}
+async function fList(){const L=$('flist');L.innerHTML='<p class="muted">Loading History...</p>';const items=await (await fetch('/history')).json();F.items=items;fFilter()}
+function fFilter(){const q=$('fq').value.toLowerCase(),L=$('flist');L.innerHTML='';const items=(F.items||[]).filter(it=>histText(it).toLowerCase().includes(q));
+if(!items.length){L.innerHTML='<p class="muted">'+(F.items&&F.items.length?'No match.':'History is empty. Analyze the patient\'s first X-ray in the main screen, then come back.')+'</p>';return}
+for(const it of items){const d=document.createElement('div');d.className='hcard';d.innerHTML='<img alt=""><b></b><p></p>';d.querySelector('img').src='/history/'+it.id+'/image.png';
+cardInfo(d,it);d.onclick=()=>fChoose(it.id);L.append(d)}}
+async function fChoose(id){$('fstep').textContent='Loading...';const out=await (await fetch('/history/'+id)).json();out.id=id;const p={name:out.name};await fill(p,out);
+F.before={p,out};F.after=null;F.hi=null;$('fres').innerHTML='';fStep();fView();fDraw()}
+$('ffile').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file||!F.before)return;let img;
+try{img=new Image();img.src=URL.createObjectURL(file);await img.decode()}catch(err){return alert(file.name+': this file could not be opened as an image')}
+F.busy=true;F.preview={img,found:[],done:false};fStep();fDraw();
+try{const res=await fetch('/analyze',{method:'POST',body:file,headers:{'X-Filename':encodeURIComponent(file.name),'X-Follow-Up':F.before.out.id}});if(!res.ok)throw Error(res.statusText);
+const out=await res.json(),p={name:out.name};await fill(p,out);F.after={p,out};$('fsave').textContent='💾 Save follow-up'}catch(err){alert(file.name+': '+err.message)}
+finally{F.busy=false;F.preview=null;fStep();fView();fDraw();if(F.after)fCompare()}};
+// shared view: z=1 means fit; (cx,cy) = centre of the view as a fraction of each image
+function fView(z=1,cx=.5,cy=.5){F.z=z;F.cx=cx;F.cy=cy}
+function fGeo(k,p){const W=k.width,H=k.height,s=Math.min(W/p.img.width,H/p.img.height)*.96*F.z;return[s,W/2-F.cx*p.img.width*s,H/2-F.cy*p.img.height*s]}
+function fPaint(k,p,hi){k.width=k.clientWidth;k.height=k.clientHeight;const ctx=k.getContext('2d');ctx.clearRect(0,0,k.width,k.height);if(!p)return;const[s,x,y]=fGeo(k,p);
+const was=[show,sel,showT];show=$('fmarks').checked;sel=-1;showT=true;scene(ctx,p,s,x,y,'main');[show,sel,showT]=was;
+if(hi){const[a,b,d,e]=hi;ctx.setLineDash([8,5]);ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.strokeRect(x+a*s-6,y+b*s-6,(d-a)*s+12,(e-b)*s+12);ctx.setLineDash([])}}
+function fDraw(){fPaint($('fa'),F.before&&F.before.p,F.hi&&F.hi.a);fPaint($('fb'),F.after?F.after.p:F.preview,F.hi&&F.hi.b)}
+for(const id of['fa','fb']){const k=$(id),pOf=()=>id=='fa'?F.before&&F.before.p:F.after?F.after.p:F.preview;
+k.onwheel=e=>{const p=pOf();if(!p)return;e.preventDefault();const[s,x,y]=fGeo(k,p),ix=(e.offsetX-x)/s/p.img.width,iy=(e.offsetY-y)/s/p.img.height,f=e.deltaY<0?1.15:1/1.15,n=Math.min(12,Math.max(1,F.z*f)),r=F.z/n;
+F.cx=ix+(F.cx-ix)*r;F.cy=iy+(F.cy-iy)*r;F.z=n;fDraw()};
+k.onmousedown=e=>F.drag={id,x:e.offsetX,y:e.offsetY};k.onmousemove=e=>{if(!F.drag||F.drag.id!=id)return;const p=pOf();if(!p)return;const[s]=fGeo(k,p);
+F.cx-=(e.offsetX-F.drag.x)/s/p.img.width;F.cy-=(e.offsetY-F.drag.y)/s/p.img.height;F.drag.x=e.offsetX;F.drag.y=e.offsetY;fDraw()}}
+window.addEventListener('mouseup',()=>F.drag=null);
+$('fzin').onclick=()=>{F.z=Math.min(12,F.z*1.25);fDraw()};$('fzout').onclick=()=>{F.z=Math.max(1,F.z/1.25);fDraw()};$('ffit').onclick=()=>{fView();fDraw()};$('fmarks').onchange=fDraw;
+new ResizeObserver(()=>{if($('box').style.display=='block')fDraw()}).observe($('fwork'));
+// ---- comparison ----
+const isProblem=c=>!TREATED.includes(c),cen=(f,o)=>[(f.box[0]+f.box[2])/2/o.w,(f.box[1]+f.box[3])/2/o.h];
+function near(a,oa,b,ob,d=.07){if(a.tooth&&b.tooth)return a.tooth==b.tooth;const[x1,y1]=cen(a,oa),[x2,y2]=cen(b,ob);return Math.hypot(x1-x2,y1-y2)<d}
+function comparison(){const A=F.before,B=F.after,oa={w:A.p.img.width,h:A.p.img.height},ob={w:B.p.img.width,h:B.p.img.height};
+const fa=A.out.found.filter(f=>INFO_[f.cls]),fb=B.out.found.filter(f=>INFO_[f.cls]),match=(f,o1,list,o2)=>list.find(g=>g.cls==f.cls&&near(f,o1,g,o2));
+const resolved=[],still=[],added=[],treated=[];
+for(const f of fa.filter(f=>isProblem(f.cls))){const g=match(f,oa,fb,ob);if(g){still.push({a:f,b:g});continue}
+const t=fb.find(g=>!isProblem(g.cls)&&near(f,oa,g,ob,.05));resolved.push({a:f,b:t||null,note:t?'Now shows '+INFO[t.cls][0].toLowerCase()+(f.cls=='Missing Teeth'?' (gap replaced)':' (treated)'):'Not seen on the follow-up X-ray'})}
+for(const g of fb.filter(g=>isProblem(g.cls)))if(!match(g,ob,fa,oa))added.push({b:g,a:null});
+for(const g of fb.filter(g=>!isProblem(g.cls)))if(!match(g,ob,fa,oa))treated.push({b:g,a:null});
+const ma=missingTeeth(A.out.teeth),mb=missingTeeth(B.out.teeth);let lost=[],back=[];
+if(ma.ok&&mb.ok){lost=mb.all.filter(n=>!ma.all.includes(n));back=ma.all.filter(n=>!mb.all.includes(n))}
+return{resolved,still,added,treated,ma,mb,lost,back}}
+function fRow(x,col,text,sub){return`<div class="frow" data-a='${JSON.stringify(x.a?x.a.box:null)}' data-b='${JSON.stringify(x.b?x.b.box:null)}'><i style="background:${col}"></i><div>${esc(text)}<small>${esc(sub||'')}</small></div></div>`}
+const where=f=>f.tooth?'tooth '+f.tooth:'no tooth number';
+function fCompare(){const C=comparison();F.C=C;const R=$('fres');
+const sec=(title,col,rows,empty)=>`<div class="fcol"><h3 style="color:${col}">${title} (${rows.length})</h3>${rows.join('')||'<p class="muted">'+empty+'</p>'}</div>`;
+R.innerHTML=`<div class="sum"><div style="border-color:#2fd47a"><b>${C.resolved.length}</b>Resolved</div><div style="border-color:#ffb020"><b>${C.still.length}</b>Still present</div>
+<div style="border-color:#ff4d6a"><b>${C.added.length}</b>New problems</div><div style="border-color:#4fa3ff"><b>${C.treated.length}</b>New treatment seen</div></div>
+<div class="fcols">${sec('✔ Resolved since the first X-ray','#2fd47a',C.resolved.map(x=>fRow(x,'#2fd47a',INFO[x.a.cls][0]+' · '+where(x.a),x.note)),'None of the earlier problems is gone yet.')}
+${sec('● Still present','#ffb020',C.still.map(x=>fRow(x,'#ffb020',INFO[x.a.cls][0]+' · '+where(x.b),'Before '+pct({score:x.a.score})+' → now '+pct({score:x.b.score}))),'No earlier problem is still seen.')}
+${sec('▲ New problems','#ff4d6a',C.added.map(x=>fRow(x,'#ff4d6a',INFO[x.b.cls][0]+' · '+where(x.b),'Not seen on the first X-ray')),'No new problem found.')}
+${sec('✚ New treatment seen','#4fa3ff',C.treated.map(x=>fRow(x,'#4fa3ff',INFO[x.b.cls][0]+' · '+where(x.b),'Not on the first X-ray')),'No new treatment found.')}</div>
+<div class="fcols" style="margin-top:14px"><div class="fcol"><h3>Tooth chart · Before</h3>${chartHtml(F.before.out)}</div><div class="fcol"><h3>Tooth chart · After</h3>${chartHtml(F.after.out,C)}</div></div>
+<div class="mbox">${C.ma.ok&&C.mb.ok?`<b>Teeth not detected:</b> before ${C.ma.all.length}, now ${C.mb.all.length}. `+(C.lost.length?`<span class="tag">Newly missing: ${C.lost.join(', ')}</span> `:'')+(C.back.length?`<span class="tag w">Seen now, not before: ${C.back.join(', ')}</span>`:'')+(!C.lost.length&&!C.back.length?'No change.':''):'Tooth numbering was not reliable on one of the X-rays (fewer than 20 teeth found), so missing teeth are not compared.'}</div>
+<p class="muted">Matching uses tooth numbers, or the position on the X-ray when a finding has no number. Different angle or quality between X-rays can cause false changes: a dentist must confirm. Click a row to see it on both X-rays.</p>`;
+R.querySelectorAll('.frow').forEach(r=>r.onclick=()=>{const a=JSON.parse(r.dataset.a),b=JSON.parse(r.dataset.b),box=b||a,p=b?F.after.p:F.before.p;F.hi={a,b};
+fView(3,(box[0]+box[2])/2/p.img.width,(box[1]+box[3])/2/p.img.height);fDraw();$('fwork').scrollIntoView({behavior:'smooth'})})}
+$('cmp').onclick=async()=>{if(!await guardUnsaved())return;$('box').style.display='block';if(!F.before)fList();fStep();fDraw()};
+$('fq').oninput=fFilter;$('fchange').onclick=()=>{if(!fLeave())return;F.before=F.after=F.preview=F.hi=null;$('fres').innerHTML='';fStep();fList()};
+$('fopen').onclick=async()=>{await addPage(F.after.out,F.after.out.name);$('box').style.display='none';go(pages.length-1,'all')};
+$('fpdf').onclick=()=>{const C=F.C,A=F.before,B=F.after,img=p=>render(p,true,'main').toDataURL('image/png');
+const li=(rows,f)=>rows.length?'<ul>'+rows.map(f).join('')+'</ul>':'<p>None.</p>';
+const fr=document.createElement('iframe');fr.style.cssText='position:fixed;width:0;height:0;border:0';fr.onload=()=>{fr.contentWindow.focus();fr.contentWindow.print();setTimeout(()=>fr.remove(),60000)};
+fr.srcdoc=`<meta charset="utf-8"><title>Follow-up Review</title><body style="font-family:sans-serif"><h2>Dental X-Ray Follow-up Review</h2>${A.out.patient?`<p><b>${esc(A.out.patient.id||'')} ${esc(A.out.patient.name)}</b>${A.out.patient.contact?' · '+esc(A.out.patient.contact):''}</p>`:''}<p>Printed ${new Date().toLocaleDateString()}. Support tool only: dentist review required.</p>
+<table style="width:100%"><tr><td style="width:50%;vertical-align:top"><h3>Before</h3><p>${esc(A.out.name)}<br>${A.out.date}</p><img style="max-width:100%" src="${img(A.p)}"></td><td style="vertical-align:top"><h3>After</h3><p>${esc(B.out.name)}<br>${B.out.date}</p><img style="max-width:100%" src="${img(B.p)}"></td></tr></table>
+<h3>Resolved (${C.resolved.length})</h3>${li(C.resolved,x=>`<li>${INFO[x.a.cls][0]}, ${where(x.a)}: ${x.note}</li>`)}
+<h3>Still present (${C.still.length})</h3>${li(C.still,x=>`<li>${INFO[x.a.cls][0]}, ${where(x.b)}</li>`)}
+<h3>New problems (${C.added.length})</h3>${li(C.added,x=>`<li>${INFO[x.b.cls][0]}, ${where(x.b)}</li>`)}
+<h3>New treatment seen (${C.treated.length})</h3>${li(C.treated,x=>`<li>${INFO[x.b.cls][0]}, ${where(x.b)}</li>`)}
+<h3>Teeth not detected</h3><p>Before: ${C.ma.ok?C.ma.all.join(', ')||'none':'not reliable'}<br>After: ${C.mb.ok?C.mb.all.join(', ')||'none':'not reliable'}</p>`;document.body.append(fr)};
+// ---------- missing teeth from the tooth numbering (FDI) ----------
+const UPPER=[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28],LOWER=[48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38];
+function missingTeeth(nums){const have=Object.keys(nums||{}),all=[...UPPER,...LOWER].map(String).filter(n=>!have.includes(n)).sort((a,b)=>a-b);
+return{ok:have.length>=20,count:have.length,all,wisdom:all.filter(n=>n[1]=='8'),other:all.filter(n=>n[1]!='8')}}
+// 32-tooth chart; out = one analysis result; C (optional) marks teeth whose problem was resolved
+function chartHtml(out,C){const have=out.teeth||{};if(!Object.keys(have).length)return'<p class="muted">No tooth numbering (yolo26s-seg-teeth.pt missing?).</p>';
+const by={};(out.found||[]).forEach(f=>{if(f.tooth&&INFO_[f.cls])(by[f.tooth]=by[f.tooth]||[]).push(f.cls)});const fixed=new Set(C?C.resolved.map(x=>x.b&&x.b.tooth||x.a.tooth).filter(Boolean):[]);
+const cell=(n,k)=>{n=String(n);const c=by[n]||[],cls=fixed.has(n)?'fix':!(n in have)?(n[1]=='8'?'miss wis':'miss'):c.some(isProblem)?'bad':c.length?'trt':'';
+return`<span class="${cls}${k==8?' mid':''}" title="${n}${c.length?': '+c.map(x=>INFO[x][0]).join(', '):!(n in have)?': not detected':''}">${n}</span>`};
+return`<div class="chart">${UPPER.map(cell).join('')}${LOWER.map(cell).join('')}</div><div class="legend"><span><i style="background:#2fd4c933"></i>Present</span><span><i style="border:1px dashed #ff6b8a"></i>Not detected</span><span><i style="background:#ff4d4d55"></i>Problem</span><span><i style="background:#4fa3ff55"></i>Treated</span>${C?'<span><i style="background:#2fd47a66"></i>Resolved</span>':''}</div>`}
+function missingBox(p){const m=missingTeeth(p.nums);const raw={teeth:p.nums,found:p.found.flatMap(t=>t.parts)};
+return`<div class="mbox"><h4>🦷 Teeth found: ${m.count} of 32</h4>${chartHtml(raw)}`+(m.all.length?`<p style="margin:8px 0 4px"><b>Not detected (${m.all.length}):</b></p>${m.other.map(n=>`<span class="tag">${n}</span>`).join('')}${m.wisdom.map(n=>`<span class="tag w" title="Wisdom tooth: often absent naturally">${n} wisdom</span>`).join('')}`:'<p>All 32 teeth detected.</p>')+
+(m.ok?'<p class="why">Not detected = possibly missing (extracted or never formed), or hidden/unclear on this X-ray. Grey tags are wisdom teeth, which many adults do not have.</p>':'<p class="why" style="color:#ffb020">Fewer than 20 teeth found: this X-ray may be unclear or not a full panoramic, so this list is not reliable.</p>')+'</div>'}
 // History: every analysis is saved on this PC by server.py (history folder)
 async function openSaved(id){const out=await (await fetch('/history/'+id)).json();await addPage(out,out.name);$('hbox').style.display='none';go(pages.length-1)}
-async function showHistory(){const items=await (await fetch('/history')).json(),L=$('hlist');L.innerHTML='';
+async function showHistory(){const items=await (await fetch('/history')).json(),L=$('hlist');L.innerHTML='';const hq=$('hq').value.toLowerCase();
 $('hinfo').textContent=items.length?items.length+' saved analyses':'No saved analyses yet. Upload an X-ray first.';
-for(const it of items){const d=document.createElement('div');d.className='hcard';
-d.innerHTML=`<img alt=""><b></b><p></p><button data-a="open">Open</button><button data-a="pdf">PDF Report</button><button data-a="del">Delete</button>`;
-d.querySelector('img').src='/history/'+it.id+'/image.png';d.querySelector('b').textContent=it.name;d.querySelector('p').textContent=it.date+' · '+it.count+' findings';
-d.onclick=async e=>{const a=e.target.dataset.a;if(a=='open'||a=='pdf'){await openSaved(it.id);if(a=='pdf')$('report').click()}
-else if(a=='del'&&confirm('Delete this saved analysis ('+it.name+')?')){await fetch('/history/'+it.id,{method:'DELETE'});showHistory()}};L.append(d)}}
+for(const it of items.filter(it=>histText(it).toLowerCase().includes(hq))){const d=document.createElement('div');d.className='hcard';
+d.innerHTML=`<img alt=""><b></b><p></p><button data-a="open">Open</button><button data-a="pdf">PDF Report</button>${it.folder?'<button data-a="dir" title="Open this X-ray\'s folder">📂 Folder</button>':''}<button data-a="del" class="del">🗑 Delete</button>`;
+d.querySelector('img').src='/history/'+it.id+'/image.png';cardInfo(d,it);
+d.onclick=async e=>{const a=e.target.dataset.a;if(a=='open'||a=='pdf'){if(!await guardUnsaved())return;await openSaved(it.id);if(a=='pdf')$('report').click()}
+else if(a=='dir')openFolder(it.id);else if(a=='del'){const kids=items.filter(x=>x.follow_up_of==it.id).length,who=it.patient?it.patient.name+' ('+it.name+', '+it.date+')':it.name+' ('+it.date+')';if(!confirm('Delete this X-ray from History?\n\n'+who+'\n\nThe image and its analysis are removed from this PC. This cannot be undone.'+(it.folder?'\n\nIts folder in Patients is deleted too.':'')+(kids?'\n\n'+kids+' follow-up X-ray(s) linked to it stay in History.':'')))return;const r=await fetch('/history/'+it.id,{method:'DELETE'});if(!r.ok)alert('Could not delete: '+r.statusText);pages.forEach(p=>{if(p.id==it.id){p.unsaved=true;p.patient=null}});F.items=null;if(F.before&&F.before.out.id==it.id&&!$('box').style.display.includes('block'))F.before=F.after=null;saveBtn();showHistory()}};L.append(d)}}
 $('hist').onclick=()=>{$('hbox').style.display='block';showHistory()};$('hclose').onclick=()=>$('hbox').style.display='none';
-$('close').onclick=()=>$('box').style.display='none';
+$('close').onclick=()=>{if(fLeave())$('box').style.display='none'};
 $('report').onclick=()=>{const p=cur();if(!p)return;if(!p.done)return alert('Press Analyze first');
 const rows=p.found.map((f,n)=>f.ok?`<li value="${n+1}">${f.score==null?'':'Possible: '}${label(f)} (${f.score==null?'numbering gap':'confidence '+pct(f)})${why(f).map(t=>`<br><small style="color:#555">${t}</small>`).join('')}</li>`:'').join('');
 const fr=document.createElement('iframe');fr.style.cssText='position:fixed;width:0;height:0;border:0';
 fr.onload=()=>{fr.contentWindow.focus();fr.contentWindow.print();setTimeout(()=>fr.remove(),60000)};
-fr.srcdoc=`<meta charset="utf-8"><title>Dental X-Ray Report</title><body style="font-family:sans-serif"><h2>Dental X-Ray Report</h2><p>Date: ${new Date().toLocaleDateString()}. Dentist review required.</p>${Object.entries(frames(p)).map(([key,name])=>`<div style="break-inside:avoid"><h3>${name}</h3><img style="max-width:100%" src="${render(p,true,key).toDataURL('image/png')}"></div>`).join('')}<ol>${rows||'<p>No accepted findings.</p>'}</ol>`;
+fr.srcdoc=`<meta charset="utf-8"><title>Dental X-Ray Report</title><body style="font-family:sans-serif"><h2>Dental X-Ray Report</h2>${p.patient?`<table style="border-collapse:collapse;margin-bottom:8px">${[['Patient ID',p.patient.id],['Patient',p.patient.name],['Contact',p.patient.contact],['Condition',p.patient.condition],['Note',p.patient.note]].filter(r=>r[1]).map(r=>`<tr><td style="padding:2px 14px 2px 0;color:#555">${r[0]}</td><td><b>${esc(r[1])}</b></td></tr>`).join('')}</table>`:''}<p>X-ray: ${esc(p.name)}${p.date?' ('+p.date+')':''}. Printed ${new Date().toLocaleDateString()}. Dentist review required.</p>${Object.entries(frames(p)).map(([key,name])=>`<div style="break-inside:avoid"><h3>${name}</h3><img style="max-width:100%" src="${render(p,true,key).toDataURL('image/png')}"></div>`).join('')}<ol>${rows||'<p>No accepted findings.</p>'}</ol>${(()=>{const m=missingTeeth(p.nums);return Object.keys(p.nums||{}).length?`<h3>Teeth (FDI numbering)</h3><p>Found ${m.count} of 32. Not detected: ${m.other.join(', ')||'none'}${m.wisdom.length?'; wisdom teeth not detected: '+m.wisdom.join(', '):''}.${m.ok?'':' (Fewer than 20 teeth found: not reliable.)'}</p>`:''})()}`;
 document.body.append(fr)};
+// ---------- Save: nothing goes to History until the patient details are given ----------
+const histText=it=>[it.name,it.date,it.patient&&it.patient.id,it.patient&&it.patient.name,it.patient&&it.patient.contact,it.patient&&it.patient.condition,it.patient&&it.patient.note].filter(Boolean).join(' ');
+const condTag=c=>c?`<span class="cond ${esc(c.split(' ')[0])}">${esc(c)}</span>`:'';
+function cardInfo(d,it){const pt=it.patient;d.querySelector('b').innerHTML=pt?(pt.id?'<span class="pid">'+esc(pt.id)+'</span> ':'')+esc(pt.name)+condTag(pt.condition):esc(it.name);
+d.querySelector('p').innerHTML=(pt&&pt.contact?'📞 '+esc(pt.contact)+'<br>':'')+(pt?esc(it.name)+' · ':'')+esc(it.date)+' · '+it.count+' findings'+(it.teeth?' · '+it.teeth+' teeth':'')+(pt&&pt.note?'<br>'+esc(pt.note):'')}
+function saveBtn(){const p=cur(),b=$('save');b.disabled=!p||!p.done;b.textContent=p&&p.done&&!p.unsaved?(p.patient?'✓ Saved':'💾 Add details'):'💾 Save';
+b.title=p&&p.patient?(p.patient.id?p.patient.id+' · ':'')+p.patient.name+' · '+p.patient.condition:'Save this analysis to History with patient details'}
+// open the dialog; resolves with the saved patient details, or null on Cancel
+function askSave(id,file,pre){return new Promise(done=>{const D=$('sdlg');$('sfile').textContent=file;$('serr').textContent='';
+$('spid').innerHTML=pre&&pre.id?'Patient ID: <span class="pid">'+esc(pre.id)+'</span>':'<span class="muted">Patient ID is given automatically when you save.</span>';$('sname').value=pre&&pre.name||'';$('scontact').value=(pre&&pre.contact||'').replace(/\D/g,'').slice(0,11);$('scond').value=pre&&pre.condition||'Normal';$('snote').value=pre&&pre.note||'';
+const end=v=>{D.close();$('sform').onsubmit=$('scancel').onclick=null;done(v)};$('scancel').onclick=()=>end(null);D.oncancel=e=>{e.preventDefault();end(null)};
+$('sform').onsubmit=async e=>{e.preventDefault();const body={id:pre&&pre.id||'',name:$('sname').value.trim().replace(/\s+/g,' '),contact:$('scontact').value.trim(),condition:$('scond').value,note:$('snote').value.trim()};
+if(!/^[\p{L}\p{M}]+( [\p{L}\p{M}]+)*$/u.test(body.name)||body.name.replace(/[^\p{L}]/gu,'').length<2){$('sname').focus();return $('serr').textContent=body.name?'Name can only contain letters and spaces (at least 2 letters).':'Patient name is required.'}if(body.contact&&!/^\d{11}$/.test(body.contact)){$('scontact').focus();return $('serr').textContent='Enter an 11-digit number, like 03001234567 (now '+body.contact.length+').'}
+$('sok').disabled=true;try{const r=await fetch('/save/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error(r.status==404?'This analysis is no longer on the PC (older than a day or server restarted). Analyze it again.':r.statusText);
+end((await r.json()).patient)}catch(err){$('serr').textContent=err.message}finally{$('sok').disabled=false}};D.showModal();$('sname').focus()})}
+$('save').onclick=async()=>{const p=cur();if(!p||!p.done)return;const pt=await askSave(p.id,p.name,p.patient);if(!pt)return;p.patient=pt;p.unsaved=false;saveBtn();
+$('status').textContent='Saved to History: '+pt.id+' · '+pt.name+' ('+pt.condition+'). Saving to folder...';const f=await saveToFolder(p.id);$('status').textContent='Saved: '+pt.id+' · '+pt.name+' ('+pt.condition+')'+(f?'. Files in '+f.folder:'')};
+$('fsave').onclick=async()=>{const a=F.after;if(!a)return;const pre=a.p.patient||Object.assign({},F.before.out.patient||{},{note:''});
+const pt=await askSave(a.out.id,a.out.name,pre);if(!pt)return;a.p.patient=a.out.patient=pt;a.p.unsaved=a.out.unsaved=false;$('fsave').textContent='Saving...';fStep();const f1=await saveToFolder(a.out.id),f2=null;$('fsave').textContent='✓ Saved';if(f1||f2)$('fstep').textContent='Saved: follow-up X-ray in '+f1.folder};
+// leaving Follow-up with an unsaved follow-up X-ray
+const fLeave=()=>!(F.after&&F.after.p.unsaved)||confirm('The follow-up X-ray is not saved. Leave without saving?');
+// closing the tab with unsaved analyses
+window.addEventListener('beforeunload',e=>{if(pages.some(p=>p.done&&p.unsaved)||F.after&&F.after.p.unsaved){e.preventDefault();e.returnValue=''}});
+$('hq').oninput=showHistory;
+// ---------- Save also copies the X-ray into Patients\<ID> <name>\<date> <file>\ (PDFs only from the PDF buttons) ----------
+async function saveToFolder(id){try{const r=await fetch('/report/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+if(!r.ok)throw Error(r.statusText);return await r.json()}catch(err){alert('Saved in History, but the X-ray could not be copied to the Patients folder: '+err.message);return null}}
+async function openFolder(id){try{await fetch('/open-folder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id||''})})}catch(err){alert(err.message)}}
+$('hfolder').onclick=()=>openFolder();
+// ---------- unsaved X-ray: ask Save / Discard / Cancel before moving on ----------
+function askUnsaved(p){return new Promise(done=>{const D=$('udlg');$('ufile').textContent=p.name;const end=v=>{D.close();done(v)};
+$('ucancel').onclick=()=>end('cancel');$('udiscard').onclick=()=>end('discard');$('usave').onclick=()=>end('save');D.oncancel=e=>{e.preventDefault();end('cancel')};D.showModal()})}
+// true = go on (saved, discarded or nothing to save); false = stay
+async function guardUnsaved(){const p=cur();if(!p||!p.done||!p.unsaved)return true;const ans=await askUnsaved(p);if(ans=='cancel')return false;
+if(ans=='save'){await $('save').onclick();return !p.unsaved}
+await fetch('/unsaved/'+p.id,{method:'DELETE'});pages.splice(pages.indexOf(p),1);go(Math.min(i,pages.length-1));$('status').textContent='Discarded '+p.name+'.';return true}
+$('up').addEventListener('click',async e=>{if(e.target==$('file'))return;const p=cur();if(!p||!p.done||!p.unsaved)return;e.preventDefault();if(await guardUnsaved())$('file').click()});$('sname').oninput=e=>{const v=e.target.value.replace(/[^\p{L}\p{M} ]/gu,'').replace(/^ +/,'').replace(/ {2,}/g,' ');if(v!=e.target.value){e.target.value=v;$('serr').textContent='Name can only contain letters and spaces.'}else $('serr').textContent=''};$('scontact').oninput=e=>{const v=e.target.value.replace(/\D/g,'').slice(0,11);if(v!=e.target.value)e.target.value=v;$('serr').textContent=''};
 new ResizeObserver(()=>{c.width=c.clientWidth;c.height=c.clientHeight;cur()?fit():draw()}).observe($('view'));list();
 </script>

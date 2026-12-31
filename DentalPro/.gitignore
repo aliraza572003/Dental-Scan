@@ -1,12 +1,9 @@
 __pycache__/
 .venv/
 venv/
-align.pt
 *.pdf
 report.html
 xrays/
-dental9.pt
-dental3.pt
 history/
 not_used/
-panoradent.pt
+Patients/

@@ -1,4 +1,4 @@
-import base64, io, json, re, shutil, tempfile, time, urllib.parse, webbrowser
+import base64, io, json, os, re, shutil, tempfile, threading, time, unicodedata, urllib.parse, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -6,7 +6,76 @@ from PIL import Image, ImageOps
 from ultralytics import YOLO
 
 HERE = Path(__file__).resolve().parent
-HISTORY = HERE / "history"  # past analyses, stays on this PC (ignored by git)
+HISTORY = Path(os.environ.get("DENTAL_HISTORY") or HERE / "history")  # saved analyses, stays on this PC (ignored by git)
+PENDING = HERE / "history" / "_unsaved"  # analysed but not saved yet (Save button moves it to HISTORY)
+CONDITIONS = ("Normal", "Needs attention", "Critical")
+PORT = int(os.environ.get("DENTAL_PORT", "8000"))
+COUNTER = HISTORY / "_last_patient_number.txt"
+# Save also copies the X-ray here: Patients/<ID>/<date> <file>/X-ray.png
+PATIENTS = Path(os.environ.get("DENTAL_PATIENTS") or HERE / "Patients")
+
+
+def safe(text, n=50):
+    """text usable as a Windows folder name"""
+    t = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", str(text)).strip().rstrip(".")
+    return t[:n].strip() or "x"
+
+
+def entry_folder(meta):
+    """Patients/<ID>/<date time> <x-ray name> for one saved analysis (ID only, so a name change moves nothing)"""
+    p = meta.get("patient") or {}
+    stamp = str(meta.get("date", "")).replace(":", "-")
+    return PATIENTS / safe(p.get("id", "") or "no-id") / safe(f"{stamp} {Path(meta.get('name', 'x-ray')).stem}", 70)
+
+
+def remove_folder(rel):
+    """delete a saved Patients/... folder (only inside PATIENTS) and its patient folder if now empty"""
+    if not rel:
+        return
+    f = (PATIENTS / rel).resolve()
+    if PATIENTS.resolve() not in f.parents:
+        return
+    shutil.rmtree(f, ignore_errors=True)
+    try:
+        f.parent.rmdir()  # only works when empty
+    except OSError:
+        pass
+PID_LOCK = threading.Lock()  # two Saves at once must not get the same patient ID
+
+
+def saved_entries():
+    """(folder, result.json dict) of every saved analysis, oldest first"""
+    out = []
+    for d in sorted(HISTORY.glob("[0-9]*")):
+        try:
+            out.append((d, json.loads((d / "result.json").read_text(encoding="utf-8"))))
+        except Exception:
+            pass
+    return out
+
+
+def patient_id(name, contact, wanted, entries):
+    """Patient ID like P-0001. Kept if given (follow-up / editing); the same name + contact
+    as an earlier patient gets that patient's ID; otherwise the next free number."""
+    ids = [m.get("patient", {}).get("id", "") for _, m in entries if isinstance(m.get("patient"), dict)]
+    if re.fullmatch(r"P-\d{4,}", wanted or "") and wanted in ids:
+        return wanted
+    if contact:
+        for _, m in entries:
+            p = m.get("patient") or {}
+            if p.get("id") and p.get("contact") == contact and p.get("name", "").lower() == name.lower():
+                return p["id"]
+    numbers = [int(i[2:]) for i in ids if re.fullmatch(r"P-\d{4,}", i)]
+    try:  # counter on disk: a deleted patient's number is never given again
+        last = int(COUNTER.read_text().strip())
+    except Exception:
+        last = 0
+    n = max(last, max(numbers, default=0)) + 1
+    HISTORY.mkdir(exist_ok=True)
+    COUNTER.write_text(str(n))
+    return "P-%04d" % n
+
+
 MAIN = {"Caries": 0.20, "Broken Down Teeth": 0.25, "Missing Teeth": 0.25,
         "Wisdom Teeth": 0.25, "Root Canal": 0.25, "Dental Crown": 0.25}
 EXTRA = {"Malaligned": 0.25, "Bone Loss": 0.25, "impacted tooth": 0.25,
@@ -254,11 +323,13 @@ class App(BaseHTTPRequestHandler):
         path = urllib.parse.urlparse(self.path).path
         if path == "/history":
             items = []
-            for d in sorted(HISTORY.glob("*"), reverse=True):
+            for d in sorted(HISTORY.glob("[0-9]*"), reverse=True):
                 try:
                     meta = json.loads((d / "result.json").read_text(encoding="utf-8"))
                     items.append({"id": d.name, "date": meta["date"], "name": meta["name"],
-                                  "count": len(meta["found"])})
+                                  "count": len(meta["found"]), "teeth": len(meta.get("teeth") or {}),
+                                  "follow_up_of": meta.get("follow_up_of"), "patient": meta.get("patient"),
+                                  "folder": meta.get("folder")})
                 except Exception:
                     pass
             return self.send(json.dumps(items).encode(), "application/json")
@@ -272,13 +343,106 @@ class App(BaseHTTPRequestHandler):
         self.send((HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
 
     def do_DELETE(self):
+        m = re.fullmatch(r"/unsaved/([0-9-]+)", urllib.parse.urlparse(self.path).path)
+        if m:  # Discard: an analysis that was never saved leaves nothing on disk
+            shutil.rmtree(PENDING / m.group(1), ignore_errors=True)
+            return self.send(b"{}", "application/json")
         d, _ = self.entry()
         if d is None:
             return self.send_error(404)
+        try:
+            remove_folder(json.loads((d / "result.json").read_text(encoding="utf-8")).get("folder"))
+        except Exception as e:
+            print("Folder delete error:", e)
         shutil.rmtree(d)
         self.send(b"{}", "application/json")
 
+    def save(self, key):
+        """Save button: patient details + move the analysis from _unsaved into History
+        (or update the details of one already in History)."""
+        info = json.loads(self.rfile.read(int(self.headers["Content-Length"])) or b"{}")
+        patient = {k: str(info.get(k, "")).strip()[:120] for k in ("name", "contact", "condition", "note")}
+        patient["name"] = " ".join(patient["name"].split())  # no extra spaces
+        letters = [ch for ch in patient["name"] if ch != " "]
+        # letters only (any script, e.g. Urdu), with the marks that belong to them; at least 2
+        if len(letters) < 2 or not all(ch.isalpha() or unicodedata.category(ch).startswith("M") for ch in letters):
+            return self.send_error(400, "Name can only contain letters and spaces")
+        if patient["condition"] not in CONDITIONS:
+            return self.send_error(400, "Condition must be one of " + ", ".join(CONDITIONS))
+        if patient["contact"] and not re.fullmatch(r"\d{11}", patient["contact"]):
+            return self.send_error(400, "Contact number must be 11 digits, like 03001234567")
+        with PID_LOCK:
+            d = HISTORY / key
+            if not d.is_dir():
+                if not (PENDING / key).is_dir():
+                    return self.send_error(404, "Analysis not found")
+                shutil.move(str(PENDING / key), str(d))
+            meta = json.loads((d / "result.json").read_text(encoding="utf-8"))
+            own = (meta.get("patient") or {}).get("id")  # editing a saved entry keeps its ID
+            others = [(e, m) for e, m in saved_entries() if e != d]
+            patient["id"] = own or patient_id(patient["name"], patient["contact"], str(info.get("id", "")), others)
+            meta["patient"] = patient
+            meta["saved"] = meta.get("saved") or time.strftime("%Y-%m-%d %H:%M")
+            (d / "result.json").write_text(json.dumps(meta), encoding="utf-8")
+        self.send(json.dumps({"id": key, "patient": patient}).encode(), "application/json")
+
+    def report(self, key):
+        """Save: copy the X-ray to Patients/<ID>/<date> <file>/X-ray.png (no PDF here;
+        PDFs come from the PDF Report / Comparison PDF buttons)"""
+        d = HISTORY / key
+        if not d.is_dir():
+            return self.send_error(404, "Save the analysis first")
+        self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        meta = json.loads((d / "result.json").read_text(encoding="utf-8"))
+        if not (meta.get("patient") or {}).get("id"):
+            return self.send_error(400, "No patient details yet")
+        folder = entry_folder(meta)
+        old = (PATIENTS / meta["folder"]) if meta.get("folder") else None
+        if old and old.resolve() != folder.resolve() and old.is_dir() and not folder.exists():
+            folder.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(old), str(folder))  # older layout (ID + name): move it to the ID-only folder
+            try:
+                old.parent.rmdir()
+            except OSError:
+                pass
+        folder.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(d / "image.png", folder / "X-ray.png")
+        meta["folder"] = str(folder.relative_to(PATIENTS))
+        (d / "result.json").write_text(json.dumps(meta), encoding="utf-8")
+        self.send(json.dumps({"folder": str(folder), "file": "X-ray.png"}).encode(), "application/json")
+
+    def open_folder(self):
+        """open Patients (or one saved X-ray's folder) in Windows Explorer"""
+        info = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+        f = PATIENTS
+        key = str(info.get("id", ""))
+        if re.fullmatch(r"[0-9-]+", key) and (HISTORY / key / "result.json").exists():
+            rel = json.loads((HISTORY / key / "result.json").read_text(encoding="utf-8")).get("folder")
+            if rel and (PATIENTS / rel).is_dir():
+                f = PATIENTS / rel
+        f.mkdir(parents=True, exist_ok=True)
+        if hasattr(os, "startfile"):
+            os.startfile(str(f))
+        self.send(json.dumps({"folder": str(f)}).encode(), "application/json")
+
     def do_POST(self):
+        path = urllib.parse.urlparse(self.path).path
+        m = re.fullmatch(r"/report/([0-9-]+)", path)
+        try:
+            if m:
+                return self.report(m.group(1))
+            if path == "/open-folder":
+                return self.open_folder()
+        except Exception as e:
+            print("Error:", e)
+            return self.send_error(500, str(e).encode("ascii", "replace").decode())
+        m = re.fullmatch(r"/save/([0-9-]+)", path)
+        if m:
+            try:
+                return self.save(m.group(1))
+            except Exception as e:
+                print("Save error:", e)
+                return self.send_error(500, str(e).encode("ascii", "replace").decode())
         try:
             data = self.rfile.read(int(self.headers["Content-Length"]))
             img = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
@@ -290,12 +454,17 @@ class App(BaseHTTPRequestHandler):
             result = {"found": found, "teeth": numbers, "masks": masks, "matlab": used,
                       "name": urllib.parse.unquote(self.headers.get("X-Filename", "x-ray")),
                       "date": time.strftime("%Y-%m-%d %H:%M")}
-            # keep every analysis on this PC only: history/<time>/image.png + result.json
-            d = HISTORY / (time.strftime("%Y%m%d-%H%M%S-") + str(time.time_ns() % 1000000))
+            # Follow-up Review: id of the earlier X-ray this one is compared with
+            follow = self.headers.get("X-Follow-Up", "")
+            if re.fullmatch(r"[0-9-]+", follow):
+                result["follow_up_of"] = follow
+            # kept in history/_unsaved/<time> until the Save button is pressed (this PC only)
+            d = PENDING / (time.strftime("%Y%m%d-%H%M%S-") + str(time.time_ns() % 1000000))
             d.mkdir(parents=True)
             (d / "image.png").write_bytes(buf.getvalue())
             (d / "result.json").write_text(json.dumps(result), encoding="utf-8")
             result["id"] = d.name
+            result["unsaved"] = True
             result["image"] = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
             self.send(json.dumps(result).encode(), "application/json")
         except Exception as e:
@@ -303,7 +472,23 @@ class App(BaseHTTPRequestHandler):
             self.send_error(500, str(e).encode("ascii", "replace").decode())
 
 
-print("Open http://127.0.0.1:8000  (band karne ke liye Ctrl+C)")
-server = ThreadingHTTPServer(("127.0.0.1", 8000), App)
-webbrowser.open("http://127.0.0.1:8000")
+# saved patients from before patient IDs existed get one now (oldest first)
+done = []
+for d, meta in saved_entries():
+    p = meta.get("patient")
+    if isinstance(p, dict) and p.get("name") and not p.get("id"):
+        # a follow-up shares the ID of the X-ray it was compared with
+        parent = next((m for e, m in done if e.name == meta.get("follow_up_of")), {})
+        p["id"] = patient_id(p["name"], p.get("contact", ""), (parent.get("patient") or {}).get("id", ""), done)
+        (d / "result.json").write_text(json.dumps(meta), encoding="utf-8")
+        print("Patient ID", p["id"], "->", p["name"])
+    done.append((d, meta))
+# unsaved analyses older than a day are thrown away
+for d in PENDING.glob("*"):
+    if d.is_dir() and time.time() - d.stat().st_mtime > 86400:
+        shutil.rmtree(d, ignore_errors=True)
+print(f"Open http://127.0.0.1:{PORT}  (band karne ke liye Ctrl+C)")
+server = ThreadingHTTPServer(("127.0.0.1", PORT), App)
+if not os.environ.get("DENTAL_NO_BROWSER"):
+    webbrowser.open(f"http://127.0.0.1:{PORT}")
 server.serve_forever()
